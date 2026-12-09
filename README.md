@@ -6,8 +6,8 @@ A storytelling preset that fixes how AI writes by default: passive NPCs, melodra
 >> Updated **Nimbus - Regex - Utilities**
 
 > [!IMPORTANT]
-> **EASY SETUP - NIMBUS INTERACTIVE GUIDE** (is v9.0)
->> Play the Quiz for easy setup, it will give the best recommended toggles for your RP type. You can DOWNLOAD the result preset directly from there!
+> **EASY SETUP - NIMBUS INTERACTIVE GUIDE**
+>> Play the Quiz for easy and cool way to setup, it will give the best recommended toggles for your RP type. You can DOWNLOAD the result preset directly from there!
 >
 > [![Open Interactive Guide](https://img.shields.io/badge/☁️_Nimbus_Interactive_Guide-Open_Quiz-7c6af5?style=for-the-badge&logo=github)](https://htmlpreview.github.io/?https://github.com/clowuds/Tavo-SillyTavern-NimbusPreset/blob/main/Nimbus%20-%20Interactive%20Guide.html)
 >
