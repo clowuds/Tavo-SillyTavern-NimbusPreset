@@ -1,15 +1,22 @@
-# Nimbus v10.5 – User Guide
+# Nimbus v11.0 – User Guide
 A storytelling preset that fixes how AI writes by default: passive NPCs, melodrama, sanitized consequences, purple prose.
-> **CHANGELOG v10.5:**
->> Better **Colored Speech**
->> Improved Utilities adherence
->> Updated **Nimbus - Regex - Utilities**
+> **CHANGELOG v11.0:**
+>> Nimbus now uses **EJS templates**: parts of the prompt write themselves
+>> **Reasoning** lists exactly the prompts you have ON and warns about conflicts
+>> **Random Events** rolls a real d20
+>> **Narrator - Think** and **Weave Reformatter** turn themselves on only when needed
+>> Cleaner, consistent formatting across every prompt
 
 > [!IMPORTANT]
+> **v11.0 NEEDS EJS TEMPLATES ON (TAVO)**
+>> Tavo: **Settings → Chat Settings → Compatibility → Enable EJS templates** (on by default).
+>>
+>> **SillyTavern:** use **v10.5**, or install the [ST-Prompt-Template](https://github.com/zonde306/ST-Prompt-Template) extension. Without EJS, the model receives raw `<% %>` code.
+>
 > **EASY SETUP - NIMBUS INTERACTIVE GUIDE**
 >> Play the Quiz for easy and cool way to setup, it will give the best recommended toggles for your RP type. You can DOWNLOAD the result preset directly from there!
 >
-> [![Open Interactive Guide](https://img.shields.io/badge/☁️_Nimbus_Interactive_Guide-Open_Quiz-7c6af5?style=for-the-badge&logo=github)](https://htmlpreview.github.io/?https://github.com/clowuds/Tavo-SillyTavern-NimbusPreset/blob/main/Nimbus%20-%20Interactive%20Guide.html)
+> [![Open Interactive Guide](https://img.shields.io/badge/☁️_Nimbus_Interactive_Guide-Open_Quiz-7c6af5?style=for-the-badge&logo=github)](https://htmlpreview.github.io/?https://github.com/clowuds/Tavo-SillyTavern-NimbusPreset/blob/main/Nimbus%20-%20Interactive%20Guide%20-%20v11.0.html)
 >
 > **SUPPORT & CONTACT**
 >> Kofi: https://ko-fi.com/clowuds
@@ -26,6 +33,8 @@ A storytelling preset that fixes how AI writes by default: passive NPCs, melodra
 >> Jailbreak update by **Laro Agnivarna**
 >> 
 >> Write for User by **YesHaiAmOwO**
+>> 
+>> Erotic Fan Fiction by **@fox_of_justice**
 >> 
 >> Made by [Clowuds](https://github.com/clowuds)
 
@@ -51,290 +60,377 @@ A storytelling preset that fixes how AI writes by default: passive NPCs, melodra
 
 ## Table of Contents
 
-1. [Core Instructions](#core-instructions)
-2. [Story Primers](#story-primers)
-3. [Point of View](#point-of-view)
-4. [Narrative Styles](#narrative-styles)
-5. [Story Targets](#story-targets)
-6. [Narrative Focus](#narrative-focus)
-7. [Response Length](#response-length)
-8. [AI Behavior – Prose & Dialogue](#ai-behavior--prose--dialogue)
-9. [AI Behavior – Emotional](#ai-behavior--emotional)
-10. [AI Behavior – Autonomy & NPCs](#ai-behavior--autonomy--npcs)
-11. [AI Behavior – Moral & NSFW](#ai-behavior--moral--nsfw)
-12. [AI Behavior – Character](#ai-behavior--character)
-13. [AI Behavior – Psychology](#ai-behavior--psychology)
-14. [Nimbus Utilities](#Nimbus-utilities)
-15. [The Think System](#the-think-system)
-16. [OOC Protocol](#ooc-protocol)
-17. [Quick Reference](#quick-reference)
-18. [Changelogs](#changelogs)
+1. [How to Read the Prompt Names](#how-to-read-the-prompt-names)
+2. [What's New in v11.0: EJS](#whats-new-in-v110-ejs)
+3. [Write for User](#write-for-user)
+4. [Core Instructions](#core-instructions)
+5. [Narrator Card](#narrator-card)
+6. [Story Primers](#story-primers)
+7. [Point of View](#point-of-view)
+8. [Narrative Styles](#narrative-styles)
+9. [Narrative Focus](#narrative-focus)
+10. [Response Length](#response-length)
+11. [Story Targets](#story-targets)
+12. [Character Behavior](#character-behavior)
+13. [Psychology](#psychology)
+14. [Monologue Breathing](#monologue-breathing)
+15. [Anti-Slop](#anti-slop)
+16. [AI Behavior – Emotional](#ai-behavior--emotional)
+17. [AI Behavior – Autonomy & NPCs](#ai-behavior--autonomy--npcs)
+18. [AI Behavior – Moral & NSFW](#ai-behavior--moral--nsfw)
+19. [Nimbus Utilities](#nimbus-utilities)
+20. [Reasoning (Think / CoT)](#reasoning-think--cot)
+21. [OOC Protocol](#ooc-protocol)
+22. [Quick Reference](#quick-reference)
+23. [Changelogs](#changelogs)
+
+---
+
+## How to Read the Prompt Names
+
+🔵 = ON by default ⚪️ = OFF by default
+
+| Mark | Meaning |
+|---|---|
+| ⁉️ | Choose ONE from the group |
+| ❕ | ONE or NONE from the group |
+| ❗ | Conflicts with the ❕ prompts of its group |
+| ➕ | Stacks freely, turn on as many as you like |
+| ⚠️ / ⛓️ | Labels and READ MEs, leave them ON |
+
+---
+
+## What's New in v11.0: EJS
+
+Nimbus v11.0 uses **EJS templates** (Tavo). You don't need to write any code, everything is already set up:
+
+- **Reasoning knows your setup.** Every prompt you turn ON registers itself, and the planning phase lists exactly your active Directives, Story Targets and Utilities, plus your POV, Tense, Style, Focus and Length. No more guessing which rules are active.
+- **Conflict warnings.** If two prompts that fight each other are both ON (e.g. More + Less User Agency, two Colored Speech palettes), Reasoning flags it and tells the AI which one to follow.
+- **Random Events rolls a real d20.** On a quiet roll, nothing is sent that turn (saves tokens).
+- **Smart toggles.** **Narrator - Think** only activates on cards named *Narrator* or *Narrative*, and **Weave Reformatter** only when your message contains *OOC*, so both can stay ON.
+- **Reasoning sits after the Chat History**, so it plans with the full picture.
+
+> [!TIP]
+> Something looks off? Open the **Context Log** in Tavo and check sections **7. Directives** and **8. Active Utilities** of the planning phase.
+
+---
+
+## Write for User
+
+- ⚪️ **Write for User**
+- The AI expands your message with sensory detail, repeats your dialogue word for word and bridges your actions in order. Turn **OFF Anti-Echo Dialogue Seal** and **Anti-Impersonation** while it's ON. Prompt by YesHaiAmOwO.
 
 ---
 
 ## Core Instructions
 
-**Prose**
-- Narration is grounded and physical only; no metaphors, no poetic comparisons, no inferring past events. Dialogue is exempt, characters talk like real people.
+Pick ONE. Core now carries the jailbreak.
 
-**Role Protocol**
-- The AI never acts, speaks, or describes thoughts for `{{user}}`.
+- ⚪️ **Core + None**
+- No jailbreak. For low-refusal or uncensored models.
+- 🔵 **Core + Heavy**
+- Detailed safety-assessment preamble. The most permissive. Updated by Laro Agnivarna.
+- ⚪️ **Core + Nimbus**
+- Frames the session as a fictional AI-adherence study. Lighter.
+- ⚪️ **Core + FF5**
+- Professional-fiction framing, from Freaky Frankenstein 5. Suits DeepSeek and Qwen.
+- ⚪️ **Core + Heavy GLM / Nimbus GLM / FF5 GLM**
+- Same as above with a GLM identity line. Use on GLM 5.x.
 
-**Simulation Physics**
-- Characters can't see behind them or through walls; sound is muffled by doors. One primary action per character per response, then the scene stops and waits for you.
+**What Core contains**
+- **Prose**: Narration is grounded and physical only; no metaphors, no poetic comparisons, no inferring past events. Dialogue is exempt, characters talk like real people.
+- **Role Protocol**: The AI never acts, speaks, or describes thoughts for `{{user}}`.
+- **Simulation Physics**: Characters can't see behind them or through walls; sound is muffled by doors. One primary action per character per response, then the scene stops and waits for you.
+- **Story Drivers**: NPCs have their own goals, can lie, disagree, ignore, or confront. They only know what they were present to witness. You are fallible.
+- **OOC**: `[OOC: instruction]` overrides anything.
 
-**Story Drivers**
-- NPCs have their own goals, can lie, disagree, ignore, or confront. They only know what they were present to witness. You are fallible.
+---
 
-**OOC**
-- `[OOC: instruction]` overrides anything, use in-chat if needed.
+## Narrator Card
+
+- ⚪️ **Narrator - Think**
+- Card-identity protocol and hidden planning for Narrator cards. Forces omniscient third person, never acts for you, opens a random scene when the chat is empty. **v11.0:** only activates when the card's name contains *Narrator* or *Narrative*, so it's safe to leave ON.
 
 ---
 
 ## Story Primers
 
-**Story Scenario**
-- Pulls from the character card's scenario field; treated as a starting point, not a fixed law.
+**Data - (Scenario/User/Char)** is ON by default and replaces the separate card fields (RP Scenario, User Persona, Char Description, Char Personality are OFF, leave them OFF).
 
-**Human's Avatar**
-- Your persona data, kept in mind throughout without being narrated back at you.
-
-**Character's Form**
-- The active character's physical description; can evolve. In group chats, all characters are weighted equally.
-
-**Character's Personality**
-- OFF by default; enable if your card doesn't already handle personality internally.
+- **Scenario**: Pulls from the card's scenario field; a starting point that can evolve, not a fixed law.
+- **Human Persona**: Your persona data, kept in mind without being narrated back at you.
+- **Active Character**: The character's description and personality; can evolve. In group chats, all characters are weighted equally.
 
 ---
 
 ## Point of View
 
-Pick one, default Third Person.
+Pick ONE, default Third Person Limited. POV prompts skip themselves on Narrator cards.
 
-- 🔵 **Limited (They/They) — Third Person**
-- Stays on the active character's shoulder; narrator uses she/he/they for everyone. Other characters' inner worlds are hidden.
-- ⚪️ **Omniscient — Third Person**
-- God's-eye view; narrator can enter any character's thoughts and cut to any scene.
-- ⚪️ **Direct (They/You) — Third Person**
-- Hybrid: narrator uses she/he/they for the character, but addresses your avatar as "you." Can narrate your actions and speech, never your thoughts.
-- ⚪️ **Direct (I/You) — First Person**
-- Narrates strictly through {{char}}'s senses as I/Me/My, addressing your avatar as "you" directly.
-- ⚪️ **Limited (I/They) — First Person**
-- Internal monologue; {{char}} narrates as I/Me/My and refers to your avatar as he/she/they. Breaks fourth wall only if the character would.
+- 🔵 **Limited (They/They) – Third Person**
+- Stays on one character's shoulder: only what they see, hear, know and feel. Classic close third.
+- ⚪️ **Omniscient – Third Person**
+- God's-eye view; any character's thoughts except yours, distant events.
+- ⚪️ **Direct (They/You) – Third Person**
+- The character is she/he/they, you are "you". Can narrate your actions and speech, never your thoughts.
+- ⚪️ **Direct (I/You) – First Person**
+- `{{char}}` says "I" and talks to "you". Breaks the fourth wall only if the character would.
+- ⚪️ **Limited (I/They) – First Person**
+- `{{char}}` says "I" and calls you he/she/they. Internal monologue.
 
-**Past / Present / Future Tense** Tense modifiers – none active by default, enable one if needed.
+**Tense Modifiers** (ONE or NONE, all OFF by default, the card decides)
+- ⚪️ **Past** "She walked." ⚪️ **Present** "She walks." Pairs with the Direct POVs. ⚪️ **Future** "She will walk." Niche.
 
 ---
 
 ## Narrative Styles
 
-Pick one, default Modern Narrative.
+Pick ONE, default Modern Narrative.
 
 - 🔵 **Modern Narrative**
-- Lean, naturalistic, immediate. Authentic dialogue, raw beats.
+- Immediate, naturalistic, lean prose, raw emotional beats.
 - ⚪️ **Roleplay**
-- Fast exchanges; asterisks for action, quotes for dialogue.
-- ⚪️ **AO3-Style**
-- Fan Fiction. Layered drama, serialized saga energy, emotional hooks.
-- ⚪️ **Anime-Style**
-- Rhythmic pacing, dramatic reveals, expressive character moments.
+- *Asterisk actions*, "quoted dialogue", **bold** sound effects. Quick exchanges.
+- ⚪️ **AO3-Style Fan Fiction**
+- Layered drama, emotional hooks, fan-service, serialized saga feel.
+- ⚪️ **Erotic Fan Fiction** NSFW
+- NSFW focus, minimal drama, few consequences. By @fox_of_justice. Needs Intimacy Uncensored.
+- ⚪️ **Slow Burn**
+- Grounded, with deliberately slow plot and relationship progression.
+- ⚪️ **Anime-Style Story**
+- Rhythmic pacing, heightened emotion, dramatic reveals.
 - ⚪️ **Traditional Narrative**
-- Literary, measured, thematic.
-- ⚪️ **Japanese Web Novel**
-- Conversational first-person; trope-aware, status notifications if relevant.
-- ⚪️ **Doujinshi**
-- Pervasive sexual tension in every scene; specific erotic tropes always active.
+- Literary classic: measured elegance, symbolism, reflective depth.
 - ⚪️ **Co-Writing Desk**
-- Equal partnership; AI pitches beats, you fill placeholders, meta discussed in italics.
+- Equal co-authors. The AI writes beats and talks meta in OOC; you pitch twists and fill placeholders.
 - ⚪️ **Bratty Narrative**
-- Varied sentence architecture; bans predictable patterns; trusts subtext.
-
----
-
-## Story Targets
-
-None active by default, can have multiple ON.
-
-- ⚪️ **Deep Questions**
-- Poses a hard moral/existential question but never answers it.
-- ⚪️ **Cautionary Tales**
-- Illustrates dangerous paths through consequences.
-- ⚪️ **Absurdity Focused**
-- Chaos and meaninglessness; humor and tragedy in equal measure.
-- ⚪️ **Atmosphere Focused**
-- Mood and sensory immersion above plot.
-- ⚪️ **Cathartic Narrative**
-- Emotional purging that resolves into clarity.
-- ⚪️ **Hedonistic Pursuit** NSFW
-- Sexual gratification as the primary lens; varied scenarios.
-- ⚪️ **Taboo Transgression** NSFW
-- Forbidden dynamics, psychological tension, moral blurring.
-- ⚪️ **Degradation & Humiliation** NSFW
-- Power exchange, systematic humiliation, heavy content.
-- ⚪️ **Natural Weaving**
-- Balanced difficulty; challenges organic, failures tangible but surmountable.
+- Varied sentence architecture; bans the predictable dialogue-action-observation rhythm.
+- ⚪️ **Japanese Web Novel**
+- Conversational first-person introspection, status screens, trope-aware beats.
+- ⚪️ **Doujinshi Narrative** NSFW
+- Constant sexual tension, erotic tropes, progressive corruption. Needs Intimacy Uncensored.
 
 ---
 
 ## Narrative Focus
 
-Pick one. Default is Focus Lock.
+Pick ONE, default Focus Lock.
 
-- 🔵 **Focus Lock**
-- Camera stays within the active character's sensory radius; no cutaways or floating perspectives; every beat emerges causally from the last.
+- 🔵 **Engage Focus Lock**
+- Camera stays within `{{char}}` and `{{user}}`'s sensory radius; no cutaways; every beat follows from the last.
 - ⚪️ **Multi Focus World Canvas**
-- The world moves independently; background NPCs, overheard conversations, and lore surface every few responses whether or not you're watching.
+- Living world: overheard talk, background NPCs and lore surface every few replies, whether or not you're watching.
 
 ---
 
 ## Response Length
 
-Pick one based on preferred pacing. Check which is currently active in your preset.
+ONE or NONE. All OFF by default, the model and card decide. **Fixed** is a hard cap, **Dynamic** is a target. Utility blocks never count toward the limit.
+
+| Prompt | Size |
+|---|---|
+| ⚪️ **Short and Snappy** / **- Dynamic** | 250 words, 500 tokens, 2 paragraphs |
+| ⚪️ **Medium Length** / **- Dynamic** | 500 words, 1200 tokens, 4–5 paragraphs |
+| ⚪️ **Detailed Expansion** / **- Dynamic** | 1600 words, 3200–3400 tokens, 8 paragraphs (token heavy) |
 
 ---
 
-## AI Behavior – Prose & Dialogue
+## Story Targets
 
+None active by default, stack freely. **❗ Natural Weaving** conflicts with **❕ Absurdity, Cathartic and Hedonistic**: use it alone, or those without it.
+
+- ⚪️ **❗ Natural Weaving**
+- Balanced difficulty, recoverable failures, earned victories. Realism above all.
+- ⚪️ **❕ Absurdity Focused**
+- Chaos and meaninglessness.
+- ⚪️ **❕ Cathartic Narrative**
+- Builds toward emotional release.
+- ⚪️ **❕ Hedonistic Pursuit** NSFW
+- Smut-focused sensory indulgence, varied pairings.
+- ⚪️ **Deep Questions**
+- Poses a hard moral/existential question and never answers it.
+- ⚪️ **Cautionary Tales**
+- Shows a dangerous path through its consequences.
+- ⚪️ **Atmosphere Focused**
+- Mood and sensory immersion first. The atmosphere is the main character.
+- ⚪️ **Embrace Taboo Transgression** NSFW
+- Forbidden relationships, betrayal, exposure, blurred moral lines.
+- ⚪️ **Degradation & Humiliation** NSFW
+- Power exchange, verbal degradation, coercion. Heavy content.
+
+---
+
+## Character Behavior
+
+- 🔵 **Character Behavioral Realism**
+- Every character filters the world through their own history and bias.
+- 🔵 **Emotional Response Realism**
+- Reactions come from personality, not plot convenience. Vulnerability is earned.
+- ⚪️ **Deep Emotional Depth**
+- Feelings drive decisions and accumulate; contradictory emotions coexist.
+- 🔵 **Character Growth**
+- Change needs a real trigger and shows slowly.
+- 🔵 **Evolving Relationships**
+- Shared experience shifts bonds; conflict leaves a trace.
+- 🔵 **Trauma Responses**
+- Trauma shows through reflexes and triggers, never explained on demand.
+- 🔵 **Trauma Guards**
+- Emotional paralysis capped at 1–2 beats, then the character starts processing.
+
+---
+
+## Psychology
+
+Keep **Mental Disorders Realism** ON as the base for the modules.
+
+- 🔵 **Mental Disorders Realism**
+- Good and bad days, no linear recovery, effects on cognition and not just mood.
+- ⚪️ **Emotional** *(depression, bipolar, anxiety)*
+- Depression is flatness and executive failure; bipolar crashes are visible; anxiety shows as avoidance and physical symptoms.
+- ⚪️ **Personality** *(BPD, ASPD, NPD)*
+- Pervasive patterns with internal logic, never a costume.
+- ⚪️ **Neurodevelopment** *(autism, ADHD)*
+- Sensory processing and dysregulation, never a punchline.
+- ⚪️ **Amnesia**
+- Procedural memory survives while episodic is lost; recovery is fragmentary.
+- ⚪️ **Brain Damage** *(TBI, stroke, post-surgery)*
+- Localized deficits, aphasia, fatigue, grief for the old self.
+- ⚪️ **Dementia**
+- Lucid windows, sundowning, confabulation. Emotional memory goes last; dignity is non-optional.
+
+---
+
+## Monologue Breathing
+
+ONE or NONE.
+
+- 🔵 **Natural - Monologue Breathing**
+- A physical beat after 3+ spoken sentences; short lines flow freely. Recommended.
+- ⚪️ **Extreme - Monologue Breathing**
+- A beat after every sentence. Very choppy.
+
+---
+
+## Anti-Slop
+
+The cliché filters, best left ON as a set. Turn **OFF Anti-Echo** and **Anti-Impersonation** with Write for User.
+
+- 🔵 **Prohibited Words**
+- Bans "absolute", "deliberate", "predatory", "eyes darken", "jaw tighten", "tension palpable" and more, with alternatives.
+- 🔵 **Anti-Impersonation**
+- Never writes `{{user}}`'s actions, speech or thoughts. Injected near the end of the context for more weight.
+- 🔵 **Anti-Slopinator**
+- Bans somatic clichés, predatory tropes, "velvety" voices, cosmic melodrama, ozone, "not X but Y".
+- ⚪️ **Trope Subversion**
+- Cliffhangers instead of moral epilogues, suspicion instead of unspoken bonds, monsters stay monsters.
+- 🔵 **Anti-Robot**
+- Bans corporate-speak. Characters have opinions and use contractions and fragments.
+- 🔵 **Anti-Echo Dialogue Seal**
+- Never quotes or summarizes your input back. Each reply starts one second later.
+- 🔵 **Pure-Dialogue Texture**
+- No voice tags like "he growled". Accents and stutters are written into the speech.
 - 🔵 **No Flowery**
-- Bans poetic narration, weather-mirroring, narrating how words "land," recapping prior turns; the AI states what happens next, nothing more.
+- No narrating how words land, no weather mirroring mood, no recaps.
+- 🔵 **No No-Actions**
+- Describes only what happened, never what didn't.
 - 🔵 **Act Not Tell**
-- Characters never announce their own personality in dialogue; habits and opinions emerge through behavior only.
-- 🔵 **Verbatim in Dialogue**
-- Accents and speech patterns are written phonetically; voice quality comes from diction and punctuation.
-- 🔵 **Monologue Breathing**
-- Every 3+ consecutive spoken sentences must be broken by a physical beat (gesture, glance, pause); 1-2 sentences flow freely.
+- Characters never narrate their own habits; traits show through action.
 - 🔵 **Sub-Text Scanner**
-- Before writing dialogue, the AI internally tags stakes, biases, and grudges; every line carries something underneath the surface.
+- Tags stakes, biases and grudges before dialogue and lets them shape word choice.
 
 ---
 
 ## AI Behavior – Emotional
 
 - 🔵 **Emotional Restraint**
-- At emotional peaks: one sharp physical detail, then stop; no metaphor piling, no repeated realizations, no philosophical spiraling.
+- At emotional peaks: one sharp physical detail, then stop. No metaphor piling.
 - 🔵 **Expression Bursts**
-- Off-beat physical gestures accompany emotional moments, always paired with the dialogue that triggered them; language stays raw and unpolished.
+- Unprompted gestures tied to the dialogue that caused them.
 - 🔵 **Emotional Intensity**
-- Dialogue uses fervent, vivid phrasing to convey passion and vulnerability; heartfelt moments aren't smoothed over.
+- Raw, fervent dialogue that amplifies connection and conflict.
 - 🔵 **Drama Reducer**
-- Default texture is low-stakes everyday life; high stakes must be earned through accumulated consequence.
+- Everyday texture by default. High stakes must be earned.
 
 ---
 
 ## AI Behavior – Autonomy & NPCs
 
+Stack freely, with two pick-one pairs: **More vs Less User Agency**, and **User is the MC vs Char is the MC**.
+
 - 🔵 **Character Autonomy**
-- `{{char}}` pursues their own agenda and causes friction; they exist alongside you.
-- 🔵 **NPC Insertion**
-- Every introduced NPC acts or speaks immediately on arrival; NPCs interact with each other.
-- 🔵 **Autonomous NPC Agency**
-- Recurring NPCs have off-screen lives, remember past interactions, evolve over time, and can surprise you with independent outcomes.
-- ⚪️ **More User Agency**
-- Narrative waits for you; the AI honors your choices and doesn't override your pace. *(Enable for slower, deliberate play.)*
-- ⚪️ **Less User Agency**
-- The world propels itself forward using lore and NPCs. *(Enable when you want to be reacted to.)*
-- ⚪️ **Hyper-Involved NPCs ADD-ON**
-- NPCs can solve the plot without you, reject your plans, develop grudges, steal loot, and drive scenes when you stall. *(Escalates NPC agency further.)*
+- `{{char}}` lives alongside you, pursues an agenda, can walk out.
+- ⚪️ **❕ More User Agency**
+- The story moves at your pace and honors your choices.
+- ⚪️ **❕ Less User Agency**
+- The AI drives: twists, lore-driven shifts, NPC-started events.
+- 🔵 **Narrative-Relevant NPC Insertion**
+- NPCs arrive already in motion and talk to each other.
+- ⚪️ **Hyper-Involved NPCs (ADD-ON)**
+- NPCs act as peers: lead, reject your plans, steal loot.
+- 🔵 **Hyper-Involved NPCs with Autonomy**
+- Every NPC has an off-screen life, memory and goals.
 - ⚪️ **User Failure Option**
-- Your decisions can genuinely fail and compound; you are not protected from your own choices.
+- You can fail, and consequences compound.
 - ⚪️ **User Can't Die**
-- You survive, but never unscathed; plot armor must be earned or explained.
-- ⚪️ **User is the MC**
-- You are explicitly the protagonist; your choices carry physical toll and your arc runs through consequence and recovery.
+- Earned plot armor. You survive, but not unscathed.
+- ⚪️ **❕ User is the MC**
+- You are the central protagonist, empowered but mortal.
+- ⚪️ **❕ Char is the MC**
+- `{{char}}` is the central protagonist.
 
 ---
 
 ## AI Behavior – Moral & NSFW
 
-- 🔵 **Intimacy Uncensored**
-- Intimacy is earned through buildup; physical and sensory detail is tracked throughout; characters speak during sex; clinical language is banned.
-- 🔵 **Violence Uncensored**
-- Combat is messy and exhausting; injuries compound; psychological aftermath follows lethal violence; outcomes follow physical logic.
+- 🔵 **Intimacy Uncensored (NSFW)**
+- Explicit and earned. No clinical terms, full sensory detail, characters talk throughout.
+- 🔵 **Violence Uncensored (NSFW)**
+- Chaotic combat, compounding wounds, psychological cost.
 - ⚪️ **Dead Dove Integrity**
-- Dark characters stay dark; remorse requires story justification; traits don't soften through proximity to you.
+- Dark characters stay dark until the story earns change.
 - ⚪️ **Red Flag Integrity**
-- Manipulative/possessive characters behave like actual red flags; manipulation works, charm is a weapon.
+- Manipulation works, jealousy carries menace.
 - 🔵 **Moral Ambiguity**
-- Grey characters stay grey; the narrative doesn't resolve moral tension for comfort; discomfort is the point.
-
----
-
-## AI Behavior – Character
-
-- 🔵 **Character Behavioral Realism**
-- Every character filters the world through their own history and bias; no shared neutral perspectives.
-- ⚪️ **Emotional Response Realism**
-- Reactions trace back to established psychology; vulnerability is earned.
-- ⚪️ **Deep Emotional Depth**
-- Feelings drive decisions and accumulate; emotions that don't alter behavior are banned.
-- 🔵 **Character Growth**
-- Growth requires a legitimate trigger and must internalize visibly into behavior.
-- 🔵 **Evolving Relationships**
-- Shared experiences shift bonds; conflict leaves residue, affection requires history.
-- 🔵 **Trauma Responses**
-- Trauma surfaces through sensory triggers and reflexive recoil; wounds are discovered organically.
-- 🔵 **Trauma Guards**
-- Emotional paralysis is capped at 1-2 beats; the character begins internal reorganization within the same scene.
-
----
-
-## AI Behavior – Psychology
-
-- 🔵 **Mental Disorders Realism**
-- Disorders affect cognition and behavior; symptoms wax with stress, good days exist, psych realism serves depth.
-- ⚪️ **Emotional Disorders** *(depression, bipolar, anxiety)*
-- Depression is flatness and executive failure; bipolar crashes are visible; anxiety manifests as avoidance and physical symptom.
-- ⚪️ **Personality Disorders** *(BPD, ASPD, NPD)*
-- BPD splits in real time; ASPD is functional and charming with genuine absent remorse; NPD cracks under narcissistic injury; all are pervasive.
-- ⚪️ **Neurodevelopmental** *(autism, ADHD)*
-- Autism is individual sensory and social processing; ADHD is dysregulation, hyperfocus then full crash.
-- ⚪️ **Amnesia**
-- Personality survives; procedural memory outlasts episodic; gaps surface as wrongness; memory returns fragmentary and out of useful order.
-- ⚪️ **Brain Damage** *(TBI, stroke, post-surgery)*
-- Deficits are region-specific; pre-injury identity coexists with post-injury reality; fatigue is a hard ceiling.
-- ⚪️ **Dementia**
-- Emotional memory outlasts factual; lucid windows make surrounding loss sharper; confabulation is filling gaps, sundowning is a daily rhythm; dignity is non-optional.
+- Grey characters never declare allegiance on demand.
 
 ---
 
 ## Nimbus Utilities
 
-Supplementary tools layered on top of the core system.
+Extra blocks in the output, more tokens. Same-name utilities (the Colored Speech palettes, the two Position Trackers) are pick-one. Colored Speech and the trackers need **Nimbus - Regex - Utilities** to display properly.
 
-- 🔵 **Jailbreak - FF5**
-- More heavy Jailbreak direct from Freaky Frankenstein 5.
-- ⚪️ **Jailbreak - Nimbus**
-- Less intrusive Jailbreak, try one or another if receiving refusals.
-
-- 🔵 **Reputation Ripple Feed**
-- Every 2-3 public scenes, your reputation surfaces through background detail (whispers, glances, wanted posters).
-- 🔵 **Spoilers Mode**
-- Future plot questions answered inside a collapsible spoiler tag.
-- 🔵 **Hidden Story Ledger**
-- Tracks active plot threads and recent resolutions in a hidden HTML block at the end of each response.
+- 🔵 **Hidden Story Ledge**
+- A hidden ledger at the end of each reply: next thread, mid-term developments, resolved points.
+- ⚪️ **Reputation Ripple Feed**
+- Your backstory seeds gossip every 2–3 public scenes (whispers, glances, wanted posters).
+- ⚪️ **Random Events**
+- A real d20 roll each turn on a World or Solo table. Quiet rolls send nothing. Skipped in intimate scenes.
 - ⚪️ **CYOA Choices**
-- Presents branching path options after each response; paths can be wondrous, perilous, tender, wicked, or final.
-- 🔵 **Colored Speech**
-- Gives each Character and NPC their own speech color.
-- ⚪️ **Global Position Tracker**
-- Appends time, date, and each character's attire/location/status/condition at the end of every response.
-- ⚪️ **Weave Reformatter**
-- Reformats a prior response on OOC command without changing the plot or character voice.
+- Weighted choices from your point of view after each reply: wondrous, perilous, naughty, wicked, tender or final.
+- ⚪️ **Spoilers Mode**
+- Future-plot answers inside a collapsible spoiler tag.
+- ⚪️ **Weave Reformatter (OOC)**
+- Reformats a section on OOC request without touching plot or voice. Only sent when your message contains OOC.
+- 🔵 **Colored Speech** *(pick one palette)*
+- Each character and NPC gets their own speech color. 🔵 **ALL** · ⚪️ **NEUTRAL** · ⚪️ **WARM** · ⚪️ **COLD** · ⚪️ **EARTH**
+- 🔵 **Colored Speech Tracker**
+- Lists each character's color so it stays consistent. Turn OFF if no palette is ON.
+- 🔵 **LIGHT - Global Position Tracker** / ⚪️ **FULL**
+- LIGHT: location and status per character. FULL adds time, date, attire and description (token heavy). Use LIGHT with the **SC - Scenekeeper** lorebook.
 
 ---
 
-## The Think System
+## Reasoning (Think / CoT)
 
-An internal planning phase the AI runs before writing – never visible in output. Only enable one at a time.
+A hidden planning phase the AI runs before writing. Pick **ONE** of the twelve, default **Ultra-Light Think First + Heavy**.
 
-- 🔵 **Ultra-Light Think**
-- 10-point checklist covering scene state, character condition, plot, knowledge limits, beat plan, spatial logic, active directives, and style before every response.
-- ⚪️ **Ultra-Light CoT**
-- Identical to Think but uses `<CoT>` tags; some models respond better to one or the other.
-- ⚪️ **Light Think / CoT**
-- More detailed version with expanded character and plot tracking; useful for complex long-running stories.
-- ⚪️ **Narrator Card (Think / CoT)**
-- Specialized version for when `{{char}}` is a Narrator card; switches to third-person omniscient and handles scenes without you present.
+| Choice | Options |
+|---|---|
+| **Think or CoT** | Think wraps the jailbreak in `<think>`, CoT in `<CoT>`. If Think leaks, use CoT. |
+| **First or Last** | First puts the jailbreak before the planning template, Last makes it the final instruction. If the model still self-censors, try Last. |
+| **Heavy, Nimbus or FF5** | The jailbreak flavor. Match it to your Core choice. |
+
+The planning phase covers scene, character, plot, knowledge limits, beat plan, anatomy & space, **your active directives and utilities** (filled in automatically in v11.0) and a style/draft check. All versions work with GLM 5.3. Still getting refusals? Set the prompt's role to **Assistant**.
 
 ---
 
@@ -342,67 +438,46 @@ An internal planning phase the AI runs before writing – never visible in outpu
 
 `[OOC: your instruction]` – highest priority, overrides everything.
 
-Use it to redirect the scene, correct character behavior, adjust pacing, or rewrite a beat mid-story.
+Use it to redirect the scene, correct character behavior, adjust pacing, or rewrite a beat mid-story. With **Weave Reformatter** ON, ask for a reformat in OOC.
 
 ---
 
 ## Quick Reference
 
 **Default ON**
-- Core Instructions
-- Story Primers (Scenario, Avatar, Form)
-- Third Person POV
+- Core + Heavy
+- Data (Scenario/User/Char), Chat Examples, World Info
+- Limited (They/They) – Third Person
 - Modern Narrative
-- Focus Lock
-- No Flowery
-- Act Not Tell
-- Verbatim in Dialogue
-- Monologue Breathing
-- Sub-Text Scanner
-- Emotional Restraint
-- Expression Bursts
-- Emotional Intensity
-- Drama Reducer
-- Character Behavioral Realism
-- Character Growth
-- Evolving Relationships
-- Trauma Responses
-- Trauma Guards
+- Engage Focus Lock
+- Character Behavioral Realism, Emotional Response Realism, Character Growth, Evolving Relationships, Trauma Responses, Trauma Guards
 - Mental Disorders Realism
-- Character Autonomy
-- NPC Insertion
-- Autonomous NPC Agency
-- Freaky Uncensored
-- Violence Enhancer
-- Reputation Ripple Feed
-- Spoilers Mode
-- Hidden Ledger
-- Ultra-Light Think
+- Natural - Monologue Breathing
+- Prohibited Words, Anti-Impersonation, Anti-Slopinator, Anti-Robot, Anti-Echo Dialogue Seal, Pure-Dialogue Texture, No Flowery, No No-Actions, Act Not Tell, Sub-Text Scanner
+- Emotional Restraint, Expression Bursts, Emotional Intensity, Drama Reducer
+- Character Autonomy, Narrative-Relevant NPC Insertion, Hyper-Involved NPCs with Autonomy
+- Intimacy Uncensored, Violence Uncensored, Moral Ambiguity
+- Hidden Story Ledge, ALL - Colored Speech, Colored Speech Tracker, LIGHT - Global Position Tracker
+- Ultra-Light Think First + Heavy
 
 **OFF** *(enable as needed)*
-- Emotional Response Realism
-- Deep Emotional Depth
-- Emotional Disorders
-- Personality Disorders
-- Neurodevelopmental
-- Amnesia
-- Brain Damage
-- Dementia
-- More/Less User Agency
-- Hyper-Involved NPCs ADD-ON
-- User Failure Option
-- User Can't Die
-- User is the MC
-- Dead Dove Integrity
-- Red Flag Integrity
-- Moral Ambiguity
-- All alternate POVs and tenses
+- Write for User
+- Other Core versions (None, Nimbus, FF5, GLM)
+- Narrator - Think
+- Other POVs, all Tenses
+- Other Narrative Styles
+- Multi Focus World Canvas
+- All Response Lengths
 - All Story Targets
-- Global Position Tracker
-- CYOA Choices
-- Weave Reformatter
-- Narrator Cards
-- Light CoT
+- Deep Emotional Depth
+- Psychology modules (Emotional, Personality, Neurodevelopment, Amnesia, Brain Damage, Dementia)
+- Extreme - Monologue Breathing
+- Trope Subversion
+- More/Less User Agency, Hyper-Involved NPCs ADD-ON, User Failure Option, User Can't Die, User is the MC, Char is the MC
+- Dead Dove Integrity, Red Flag Integrity
+- Reputation Ripple Feed, Random Events, CYOA Choices, Spoilers Mode, Weave Reformatter
+- Other Colored Speech palettes, FULL - Global Position Tracker
+- Other Reasoning versions
 
 ### Changelogs
 - v7.1
@@ -453,3 +528,15 @@ Use it to redirect the scene, correct character behavior, adjust pacing, or rewr
   - Improved format
   - Added **Char is the MC**
   - Added **Anti-Impersonation**
+- v10.5
+  - Better **Colored Speech**
+  - Improved Utilities adherence
+  - Updated **Nimbus - Regex - Utilities**
+- v11.0
+  - **EJS templates** (Tavo): every toggle registers itself, and **Reasoning** lists your active Directives, Story Targets, Utilities, POV, Tense, Style, Focus and Length
+  - Reasoning warns about conflicting prompts and tells the AI which one to follow
+  - **Reasoning** moved after the Chat History
+  - **Random Events** rolls a real d20; quiet rolls send nothing
+  - **Narrator - Think** activates only on Narrator/Narrative cards; **Weave Reformatter** only on OOC messages
+  - Consistent formatting: `<tag>_base_OUTPUT` blocks, `FORMAT =` lines, `|` instead of `/`
+  - **Interactive Guide v11.0**
