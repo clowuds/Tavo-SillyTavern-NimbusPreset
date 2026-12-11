@@ -40,6 +40,8 @@ A storytelling preset that fixes how AI writes by default: passive NPCs, melodra
 >> 
 >> Erotic Fan Fiction by **@fox_of_justice**
 >> 
+>> Beautify inspired by **Sola v5.1 Flame**
+>> 
 >> Made by [Clowuds](https://github.com/clowuds)
 
 > **MY MODIFICATION OF LARO'S JAILBREAK:**
