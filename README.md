@@ -1,6 +1,10 @@
-# Nimbus v11.0 – User Guide
+# Nimbus v11.1 – User Guide
 A storytelling preset that fixes how AI writes by default: passive NPCs, melodrama, sanitized consequences, purple prose.
-> **CHANGELOG v11.0:**
+> **CHANGELOG v11.1:**
+>> **Beautify**: hover cards with hidden thoughts, tells and lore, plus Voice Tones, Emphasis Gradients, Kinetic Text and HTML Story Props
+>> New **Nimbus - Regex - Beautify** (needed to display them)
+>
+> **v11.0:**
 >> Nimbus now uses **EJS templates**: parts of the prompt write themselves
 >> **Reasoning** lists exactly the prompts you have ON and warns about conflicts
 >> **Random Events** rolls a real d20
@@ -8,7 +12,7 @@ A storytelling preset that fixes how AI writes by default: passive NPCs, melodra
 >> Cleaner, consistent formatting across every prompt
 
 > [!IMPORTANT]
-> **v11.0 NEEDS EJS TEMPLATES ON (TAVO)**
+> **v11 NEEDS EJS TEMPLATES ON (TAVO)**
 >> Tavo: **Settings → Chat Settings → Compatibility → Enable EJS templates** (on by default).
 >>
 >> **SillyTavern:** use **v10.5**, or install the [ST-Prompt-Template](https://github.com/zonde306/ST-Prompt-Template) extension. Without EJS, the model receives raw `<% %>` code.
@@ -16,7 +20,7 @@ A storytelling preset that fixes how AI writes by default: passive NPCs, melodra
 > **EASY SETUP - NIMBUS INTERACTIVE GUIDE**
 >> Play the Quiz for easy and cool way to setup, it will give the best recommended toggles for your RP type. You can DOWNLOAD the result preset directly from there!
 >
-> [![Open Interactive Guide](https://img.shields.io/badge/☁️_Nimbus_Interactive_Guide-Open_Quiz-7c6af5?style=for-the-badge&logo=github)](https://htmlpreview.github.io/?https://github.com/clowuds/Tavo-SillyTavern-NimbusPreset/blob/main/Nimbus%20-%20Interactive%20Guide%20-%20v11.0.html)
+> [![Open Interactive Guide](https://img.shields.io/badge/☁️_Nimbus_Interactive_Guide-Open_Quiz-7c6af5?style=for-the-badge&logo=github)](https://htmlpreview.github.io/?https://github.com/clowuds/Tavo-SillyTavern-NimbusPreset/blob/main/Nimbus%20-%20Interactive%20Guide%20-%20v11.1.html)
 >
 > **SUPPORT & CONTACT**
 >> Kofi: https://ko-fi.com/clowuds
@@ -418,6 +422,47 @@ Extra blocks in the output, more tokens. Same-name utilities (the Colored Speech
 - 🔵 **LIGHT - Global Position Tracker** / ⚪️ **FULL**
 - LIGHT: location and status per character. FULL adds time, date, attire and description (token heavy). Use LIGHT with the **SC - Scenekeeper** lorebook.
 
+### Beautify
+
+Five stackable utilities that dress up the prose. **Hidden Layers** and **Voice Tones** are ON by default. All five need **Nimbus - Regex - Beautify** to display (without it the tags show as plain text).
+
+- 🔵 **Hidden Layers (Hover)**
+- Underlined words open a small card on hover or tap. Mandatory once ON: 1 to 5 per reply, for {{char}} and NPCs only (never your persona).
+
+| Tag | Reveals |
+|---|---|
+| `<unspoken thought="…">` | A thought pulling against what is said |
+| `<subtext implied="…">` | What the spoken line really means (the message under the politeness) |
+| `<bodytell cue="… · …">` | An involuntary body giveaway |
+| `<worldnote entry="…">` | A place, faction, object or custom |
+| `<translated meaning="…">` | Foreign words, slang or dialect |
+| `<sensed note="smell: …">` | A sensory detail too slight for its own sentence |
+| `<swallowed>` | Words bitten back, blurred until touched |
+
+- 🔵 **Voice Tones**
+- `<voice tone="…">` on a spoken line: **whisper**, **bite**, **trembling**, **steady**, **shout**. Works inside Colored Speech.
+- ⚪️ **Emphasis Gradients**
+- `<glow hue="…">` on 1–2 climactic lines: **ember**, **autumn**, **tide**, **bloom**, **verdant**, **frost**, **gilded**, **void**.
+- ⚪️ **Kinetic Text**
+- `<fx type="…">` on short bursts: **heavy**, **stretch**, **tilt**, **crush**, **shatter**, **echo**, **shake**, **glitch**, **pulse**, **smolder**, **drift**. Motion stops after a few beats.
+- ⚪️ **Story Props (HTML)**
+- When a letter, phone, terminal or map is examined, it's drawn as a small HTML object. Older props are trimmed from the prompt (**TOKEN SAVER - Old Props**).
+
+> [!NOTE]
+> In **Nimbus - Regex - Beautify**, keep the **KEEP ON** entries on. Turn off a single Hidden Layers entry to show that tag's text plain.
+> Cards are light by default. On a dark theme, turn on **DARK - Hover Cards**.
+
+**Look switches** (in **Nimbus - Regex - Beautify**, all OFF by default = per-tag colors, highlighter line, diamond icon, cream card):
+
+| Switch | Does |
+|---|---|
+| **COLOR -** Neutral · Warm · Cold | Recolors the line, icon and card for every tag (default: rose, teal, brass, cobalt, violet, brick). Pick one. |
+| **LINE -** Dotted · Dashed · Thin · Wavy · Fade · None | Replaces the highlighter under hover words. Pick one. |
+| **ICON -** Hide · Dot · Google Icon | Replaces the little diamond. Pick one. **Google Icon** uses [Material Symbols](https://fonts.google.com/icons) (needs internet): to change one, edit its name in the regex, e.g. `content:"psychology"`. |
+| **CARD -** Sans-Serif Text · Rounded Corners · No Shadow | Card tweaks, stack freely. |
+| **DARK - Hover Cards** | Dark cards. |
+| **MOTION - Off** | Stops every Beautify animation. |
+
 ---
 
 ## Reasoning (Think / CoT)
@@ -457,7 +502,7 @@ Use it to redirect the scene, correct character behavior, adjust pacing, or rewr
 - Emotional Restraint, Expression Bursts, Emotional Intensity, Drama Reducer
 - Character Autonomy, Narrative-Relevant NPC Insertion, Hyper-Involved NPCs with Autonomy
 - Intimacy Uncensored, Violence Uncensored, Moral Ambiguity
-- Hidden Story Ledge, ALL - Colored Speech, Colored Speech Tracker, LIGHT - Global Position Tracker
+- Hidden Story Ledge, ALL - Colored Speech, Colored Speech Tracker, LIGHT - Global Position Tracker, Hidden Layers, Voice Tones
 - Ultra-Light Think First + Heavy
 
 **OFF** *(enable as needed)*
@@ -476,6 +521,7 @@ Use it to redirect the scene, correct character behavior, adjust pacing, or rewr
 - More/Less User Agency, Hyper-Involved NPCs ADD-ON, User Failure Option, User Can't Die, User is the MC, Char is the MC
 - Dead Dove Integrity, Red Flag Integrity
 - Reputation Ripple Feed, Random Events, CYOA Choices, Spoilers Mode, Weave Reformatter
+- Beautify: Emphasis Gradients, Kinetic Text, Story Props
 - Other Colored Speech palettes, FULL - Global Position Tracker
 - Other Reasoning versions
 
@@ -540,3 +586,7 @@ Use it to redirect the scene, correct character behavior, adjust pacing, or rewr
   - **Narrator - Think** activates only on Narrator/Narrative cards; **Weave Reformatter** only on OOC messages
   - Consistent formatting: `<tag>_base_OUTPUT` blocks, `FORMAT =` lines, `|` instead of `/`
   - **Interactive Guide v11.0**
+- v11.1
+  - **Beautify** utilities: Hidden Layers (hover cards), Voice Tones, Emphasis Gradients, Kinetic Text, Story Props (HTML)
+  - **Hidden Layers** and **Voice Tones** ON by default
+  - **Interactive Guide v11.1**
