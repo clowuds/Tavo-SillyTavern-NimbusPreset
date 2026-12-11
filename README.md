@@ -41,7 +41,7 @@ A storytelling preset that fixes how AI writes by default: passive NPCs, melodra
 >> 
 >> Buy me a coffee: https://buymeacoffee.com/clowuds
 >> 
->> Discord: `@clowuds.`
+>> Discord: `@theclowuds`
 >
 > **CREDITS**
 >> Based on **Lucid Loom 3**
