@@ -1,6 +1,8 @@
 # Nimbus v11.3 – User Guide
 A storytelling preset that fixes how AI writes by default: passive NPCs, melodrama, sanitized consequences, purple prose.
 > **CHANGELOG v11.3:**
+>> [FrankWire](https://github.com/Ryah/ST-Freaky-D20-Preset/blob/main/FrankenWire-Format.md) version now available!
+>>
 >> **Colored Speech**: every palette now ships three **EXAMPLES** lines (one per mood), so the model copies the format instead of inventing it
 >
 > **v11.2:**
