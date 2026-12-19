@@ -644,8 +644,20 @@ b,strong{font-weight:400;color:var(--a1)}
    <aside class="paper news folded">
     <h3>New in v11.5</h3>
     <ul>
-     <li>Every <b>Colored Speech</b> palette now ships three <b>EXAMPLES</b> lines (one per mood), so the model copies the format instead of inventing it.</li>
+     <li><b>Chat Mode</b>: <b>Auto</b> (default), <b>Story</b> and <b>Assistant</b>. Assistant Mode answers requests directly and skips the story prompts; Auto picks it for assistant-like cards and for messages starting with <b>OOC AI:</b>, <b>OOC Helper:</b> or <b>OOC Assistant:</b>. <b>Assistant - Plan</b> handles its reasoning and carries your jailbreak.</li>
+     <li><b>Core, Mode and Jailbreak</b> are separate prompts now: <b>Core</b> + <b>GLM Models</b> + <b>Mode - Think/CoT</b> + one of <b>None / Heavy / Nimbus / FF5</b>. <b>Reasoning</b> is one <b>First</b> or <b>Last</b> Ultra-Light plan, and the jailbreak you picked is injected into it automatically. <b>Narrator</b> is one prompt again.</li>
+     <li><b>Anti-Slop update</b>: new face, body, atmosphere and feeling cliché groups, <b>Filler Posture</b>, <b>Speechless Beats</b>, structural tics (trailing fragments, staged pauses, Somewhere cutaways, fragment triads, staccato chains, dramatic ellipses, scene wrap-ups, repeated openers), <b>Vague Phrasing</b> (including "the way X"), an <b>em-dash ban in narration</b>, <b>Fancy Words</b>, <b>Stock Dialogue</b>, <b>Therapist Speak</b>, <b>Assistant Behaviors</b>, <b>Hype Openers</b>, and a <b>real-quantities EXCEPTION</b> for Count Words. Antithesis is now a FAILURE.</li>
+     <li><b>FrankWire</b> and <b>No-EJS</b> versions of the preset (Original and FrankWire). The No-EJS build is static text, Story Mode only, with combined <b>Core + Heavy / Nimbus / FF5</b> and 12 <b>Ultra-Light</b> Reasoning entries like the old layout.</li>
+     <li><b>Colored Speech</b> examples in every Beautify prompt now use the colors of the palette you have on.</li>
+     <li>This <b>Guide</b>: an <b>Effects</b> toggle for the Rough.js / Anime.js animations, export as Original, FrankWire, Original No-EJS or FrankWire No-EJS, plain prompt names, and one token line per format.</li>
     </ul>
+    <details><summary>and from v11.4&hellip;</summary><ul>
+     <li>New Beautify utility: <b>Emphasis Glow</b>.</li>
+     <li>Formatting pass: lists in <b>[ ]</b>, <b>REPLACE = [...] -> ...</b>, <b>EXAMPLES = [...]</b>.</li>
+    </ul></details>
+    <details><summary>and from v11.3&hellip;</summary><ul>
+     <li>Every <b>Colored Speech</b> palette ships three <b>EXAMPLES</b> lines (one per mood), so the model copies the format instead of inventing it.</li>
+    </ul></details>
     <details><summary>and from v11.2&hellip;</summary><ul>
      <li><b>Colored Speech</b> is only mentioned to the AI while a palette is on. With it off, Hidden Layers, Voice Tones, Gradients and Kinetic Text drop every color rule.</li>
      <li>The <b>Colored Speech Tracker</b> sends nothing unless a palette is on.</li>
@@ -664,7 +676,7 @@ b,strong{font-weight:400;color:var(--a1)}
      <li><b>Weave Reformatter</b> is only sent when your message says OOC.</li>
      <li>On SillyTavern, use v10.5. v11 needs Tavo, or ST with the Prompt Template extension.</li>
      <li>No <b>Response Length</b> prompt by default. Reputation, Spoilers and Weave are off.</li>
-     <li>In prompt names: ⁉️ choose one, ❕ one or none, ❗ conflicts, ➕ stacks, ⚠️ and ⛓️ are labels to leave on.</li>
+     <li>In prompt names: ⁉️ choose one, ❕ one or none, ❗ conflicts, ➕ stacks, ⚠️ are labels to leave on.</li>
     </ul></details>
    </aside>
   </div>
