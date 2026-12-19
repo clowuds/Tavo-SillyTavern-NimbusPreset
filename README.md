@@ -21,34 +21,6 @@ A storytelling preset that fixes how AI writes by default: passive NPCs, melodra
 >> New Beautify utility: **Emphasis Glow**
 >> 
 >> Formatting pass: lists in `[]`, `REPLACE = [...] -> ...`, `EXAMPLES = [...]`
->
-> **v11.3:**
->> **Colored Speech**: every palette now ships three **EXAMPLES** lines (one per mood), so the model copies the format instead of inventing it
->
-> **v11.2:**
->> **Colored Speech** is only mentioned to the AI while a palette is ON (Hidden Layers, Voice Tones, Gradients and Kinetic drop their color rules when it's off)
->> 
->> **Colored Speech Tracker** sends nothing unless a palette is ON
->> 
->> **Reasoning** says where planning stops, so the reply no longer ends up inside the reasoning (lighter models like GLM 5.3-flash)
->> 
->> **Interactive Guide** shows how many tokens each prompt and your whole setup send
->
-> **v11.1:**
->> **Beautify**: hover cards with hidden thoughts, subtext, tells and lore, plus Voice Tones, Emphasis Gradients, Kinetic Text and HTML Story Props
->> 
->> New **Nimbus - Regex - Beautify** (needed to display them); Colored Speech moved there
->
-> **v11.0:**
->> Nimbus now uses **EJS templates**: parts of the prompt write themselves
->> 
->> **Reasoning** lists exactly the prompts you have ON and warns about conflicts
->> 
->> **Random Events** rolls a real d20
->> 
->> **Narrator - Think** and **Weave Reformatter** turn themselves on only when needed
->> 
->> Cleaner, consistent formatting across every prompt
 
 > [!IMPORTANT]
 > **v11 NEEDS EJS TEMPLATES ON (TAVO)**
