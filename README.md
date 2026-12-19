@@ -1,8 +1,20 @@
-# Nimbus v11.3 – User Guide
+# Nimbus v11.5 – User Guide
 A storytelling preset that fixes how AI writes by default: passive NPCs, melodrama, sanitized consequences, purple prose.
-> **CHANGELOG v11.3:**
->> [FrankWire](https://github.com/Ryah/ST-Freaky-D20-Preset/blob/main/FrankenWire-Format.md) version now available!
->>
+> **CHANGELOG v11.5:**
+>> **Chat Mode**: Auto (default), Story and Assistant. Assistant Mode answers requests directly and skips the story prompts; Auto picks it for assistant-like cards and for messages starting with **OOC AI:**, **OOC Helper:** or **OOC Assistant:**
+>> **Anti-Slop update**: new **Face / Body / Atmosphere / Feeling** cliché groups, **Filler Posture**, **Speechless Beats**, structural tics (**Trailing Fragment**, **Staged Pauses**, **Somewhere Cutaway**, **Fragment Triad**, **Staccato Chain**, **Dramatic Ellipsis**, **Scene Wrap-Up**, **Repeated Openers**), **Vague Phrasing** (including "the way X"), an **em-dash ban in narration**, **Fancy Words**, **Stock Dialogue**, **Therapist Speak**, **Assistant Behaviors**, **Hype Openers**, and a **real-quantities EXCEPTION** for Count Words
+>> **FrankWire** and **No-EJS** versions of the preset (Original and FrankWire)
+>> **Interactive Guide**: toggle for the Rough.js / Anime.js effects, and export as Original, FrankWire, Original No-EJS or FrankWire No-EJS
+>> **Colored Speech** EXAMPLES use the active palette's colors
+>
+> **v11.4:**
+>> Core split from the jailbreak: **Core**, **GLM Models**, **Mode - Think/CoT** and **None / Heavy / Nimbus / FF5** replace the old combined Core + Jailbreak prompts
+>> The 12 combined Reasoning prompts become two: **First - Ultra-Light Plan** and **Last - Ultra-Light Plan**, with the selected jailbreak injected by EJS
+>> **Narrator** is one prompt again (no Think/CoT twins) and carries its own planning phase
+>> New Beautify utility: **Emphasis Glow**
+>> Formatting pass: lists in `[]`, `REPLACE = [...] -> ...`, `EXAMPLES = [...]`
+>
+> **v11.3:**
 >> **Colored Speech**: every palette now ships three **EXAMPLES** lines (one per mood), so the model copies the format instead of inventing it
 >
 > **v11.2:**
@@ -27,11 +39,15 @@ A storytelling preset that fixes how AI writes by default: passive NPCs, melodra
 >> Tavo: **Settings → Chat Settings → Compatibility → Enable EJS templates** (on by default).
 >>
 >> **SillyTavern:** use **v10.5**, or install the [ST-Prompt-Template](https://github.com/zonde306/ST-Prompt-Template) extension. Without EJS, the model receives raw `<% %>` code.
+>>
+>> **No-EJS version:** if you can't or don't want to turn EJS on, use **Nimbus - Preset - v11.5 - No EJS** (or **Nimbus - FrankWire - v11.5 - No EJS**). Same prompts, static text. Chat Mode is not included (Story Mode only). Core + Jailbreak and the Reasoning plans are combined entries, like the old v11.3 layout (`Core + Heavy`, `Core + Nimbus GLM`, `Ultra-Light Think First + Heavy`...). Colored Speech and Beautify are written as static text, so read the READMEs inside the preset.
+>>
+>> **FrankWire:** **Nimbus - FrankWire - v11.5** is the same preset reformatted in [FrankWire](https://github.com/Ryah/ST-Freaky-D20-Preset/blob/main/FrankenWire-Format.md) style by [dptGreg](https://www.reddit.com/user/dptgreg/). Same content and features, fewer tokens. Try both and see which your model follows better.
 >
 > **EASY SETUP - NIMBUS INTERACTIVE GUIDE**
 >> Play the Quiz for easy and cool way to setup, it will give the best recommended toggles for your RP type. You can DOWNLOAD the result preset directly from there!
 >
-> [![Open Interactive Guide](https://img.shields.io/badge/☁️_Nimbus_Interactive_Guide-Open_Quiz-7c6af5?style=for-the-badge&logo=github)](https://htmlpreview.github.io/?https://github.com/clowuds/Tavo-SillyTavern-NimbusPreset/blob/main/Nimbus%20-%20Interactive%20Guide%20-%20v11.3.html)
+> [![Open Interactive Guide](https://img.shields.io/badge/☁️_Nimbus_Interactive_Guide-Open_Quiz-7c6af5?style=for-the-badge&logo=github)](https://htmlpreview.github.io/?https://github.com/clowuds/Tavo-SillyTavern-NimbusPreset/blob/main/Nimbus%20-%20Interactive%20Guide%20-%20v11.5.html)
 >
 > **SUPPORT & CONTACT**
 >> Kofi: https://ko-fi.com/clowuds
@@ -46,6 +62,8 @@ A storytelling preset that fixes how AI writes by default: passive NPCs, melodra
 >> Main Prompt based on **Freaky Frankenstein**
 >> 
 >> Jailbreak update by **Laro Agnivarna**
+>> 
+>> FrankWire format and FF5 by **dptGreg**
 >> 
 >> Write for User by **YesHaiAmOwO**
 >> 
@@ -78,28 +96,30 @@ A storytelling preset that fixes how AI writes by default: passive NPCs, melodra
 ## Table of Contents
 
 1. [How to Read the Prompt Names](#how-to-read-the-prompt-names)
-2. [What's New in v11.0: EJS](#whats-new-in-v110-ejs)
-3. [Write for User](#write-for-user)
-4. [Core Instructions](#core-instructions)
-5. [Narrator Card](#narrator-card)
-6. [Story Primers](#story-primers)
-7. [Point of View](#point-of-view)
-8. [Narrative Styles](#narrative-styles)
-9. [Narrative Focus](#narrative-focus)
-10. [Response Length](#response-length)
-11. [Story Targets](#story-targets)
-12. [Character Behavior](#character-behavior)
-13. [Psychology](#psychology)
-14. [Monologue Breathing](#monologue-breathing)
-15. [Anti-Slop](#anti-slop)
-16. [AI Behavior – Emotional](#ai-behavior--emotional)
-17. [AI Behavior – Autonomy & NPCs](#ai-behavior--autonomy--npcs)
-18. [AI Behavior – Moral & NSFW](#ai-behavior--moral--nsfw)
-19. [Nimbus Utilities](#nimbus-utilities)
-20. [Reasoning (Think / CoT)](#reasoning-think--cot)
-21. [OOC Protocol](#ooc-protocol)
-22. [Quick Reference](#quick-reference)
-23. [Changelogs](#changelogs)
+2. [Versions & Downloads](#versions--downloads)
+3. [Chat Mode](#chat-mode)
+4. [What's New in v11.0: EJS](#whats-new-in-v110-ejs)
+5. [Write for User](#write-for-user)
+6. [Core Instructions](#core-instructions)
+7. [Narrator Card](#narrator-card)
+8. [Story Primers](#story-primers)
+9. [Point of View](#point-of-view)
+10. [Narrative Styles](#narrative-styles)
+11. [Narrative Focus](#narrative-focus)
+12. [Response Length](#response-length)
+13. [Story Targets](#story-targets)
+14. [Character Behavior](#character-behavior)
+15. [Psychology](#psychology)
+16. [Monologue Breathing](#monologue-breathing)
+17. [Anti-Slop](#anti-slop)
+18. [AI Behavior – Emotional](#ai-behavior--emotional)
+19. [AI Behavior – Autonomy & NPCs](#ai-behavior--autonomy--npcs)
+20. [AI Behavior – Moral & NSFW](#ai-behavior--moral--nsfw)
+21. [Nimbus Utilities](#nimbus-utilities)
+22. [Reasoning (Think / CoT)](#reasoning-think--cot)
+23. [OOC Protocol](#ooc-protocol)
+24. [Quick Reference](#quick-reference)
+25. [Changelogs](#changelogs)
 
 ---
 
@@ -113,7 +133,37 @@ A storytelling preset that fixes how AI writes by default: passive NPCs, melodra
 | ❕ | ONE or NONE from the group |
 | ❗ | Conflicts with the ❕ prompts of its group |
 | ➕ | Stacks freely, turn on as many as you like |
-| ⚠️ / ⛓️ | Labels and READ MEs, leave them ON |
+| ⚠️ | Labels and READ MEs, leave them ON |
+
+---
+
+## Versions & Downloads
+
+| File | What it is |
+|---|---|
+| **Nimbus - Preset - v11.5** | The main preset. EJS version, Original format. Needs **Enable EJS templates** ON in Tavo. |
+| **Nimbus - FrankWire - v11.5** | Same preset, reformatted in FrankWire style. EJS version. Fewer tokens. |
+| **Nimbus - Preset - v11.5 - No EJS** | Static version for Tavo without EJS. Story Mode only, no Chat Mode. Core + Jailbreak and Reasoning are combined entries. |
+| **Nimbus - FrankWire - v11.5 - No EJS** | The static version in FrankWire formatting. |
+| **Nimbus - Interactive Guide - v11.5** | The guide. Answer the Questionnaire or tick prompts yourself, then export as Original, FrankWire, Original No-EJS or FrankWire No-EJS, with or without the regex packs. It also has an **Effects** toggle that turns off the Rough.js / Anime.js animations if the page lags. |
+| **Nimbus - Regex - Beautify** | Needed for Colored Speech, Hidden Layers, Voice Tones, Emphasis Gradients, Emphasis Glow, Kinetic Text and Story Props. |
+| **Nimbus - Regex - Utilities** | Trackers, Hidden Story Ledge and reasoning display. |
+| **Nimbus - Regex - Formatting** | Cleans up AI formatting (em-dashes, empty lines, bad punctuation). |
+
+---
+
+## Chat Mode
+
+At the very top of the preset. Pick ONE. **Auto Mode** is ON by default.
+
+- 🔵 **Auto Mode**
+- Runs **Story Mode** normally. Switches to **Assistant Mode** when the card name looks like an assistant (*Assistant*, *Helper*, *AI*, *chatbot*, *copilot*, *GPT*, *LLM*...) or when your message starts with **OOC AI:**, **OOC Helper:** or **OOC Assistant:**. Example: `OOC AI: Make a resume of the story`.
+- ⚪️ **Story Mode**
+- Always the full story preset, exactly as you toggled it. Nothing is removed.
+- ⚪️ **Assistant Mode**
+- Answers your request directly instead of writing the scene. Skips: Planning Phase (replaced by **Assistant - Plan**), Utilities / Beautify, Narrative Styles, POV prompts, Tense Modifiers, Character Behavior / Mental Disorders, AI Behavior, Narrative Focus, Story Targets, Monologue Breathing, Write for User and the story-specific Anti-Slop (Anti-Impersonation, Anti-Echo Dialogue Seal, Pure-Dialogue Texture, No No-Actions, Act Not Tell, Sub-Text Scanner). Keeps: Core, Mode, Jailbreak, Narrator (skipped in Assistant Mode), Response Length and the general Anti-Slop (Prohibited Words, Anti-Slopinator, Anti-Robot, No Flowery).
+
+**Assistant - Plan** is the reasoning prompt used in Assistant Mode: it tells the model to answer the request and ignore any plugin-injected tracker blocks. It carries the jailbreak you selected, like the First/Last plans do. It is ON by default and does nothing outside Assistant Mode.
 
 ---
 
@@ -124,7 +174,7 @@ Nimbus v11.0 uses **EJS templates** (Tavo). You don't need to write any code, ev
 - **Reasoning knows your setup.** Every prompt you turn ON registers itself, and the planning phase lists exactly your active Directives, Story Targets and Utilities, plus your POV, Tense, Style, Focus and Length. No more guessing which rules are active.
 - **Conflict warnings.** If two prompts that fight each other are both ON (e.g. More + Less User Agency, two Colored Speech palettes), Reasoning flags it and tells the AI which one to follow.
 - **Random Events rolls a real d20.** On a quiet roll, nothing is sent that turn (saves tokens).
-- **Smart toggles.** **Narrator - Think** only activates on cards named *Narrator* or *Narrative*, and **Weave Reformatter** only when your message contains *OOC*, so both can stay ON.
+- **Smart toggles.** **Narrator** only activates on cards named *Narrator* or *Narrative*, and **Weave Reformatter** only when your message contains *OOC*, so both can stay ON.
 - **Reasoning sits after the Chat History**, so it plans with the full picture.
 
 > [!TIP]
@@ -141,18 +191,31 @@ Nimbus v11.0 uses **EJS templates** (Tavo). You don't need to write any code, ev
 
 ## Core Instructions
 
-Pick ONE. Core now carries the jailbreak.
+Four separate choices now: **Core**, **GLM Models**, **Mode** and **Jailbreak**. Core no longer carries the jailbreak; the Mode and Jailbreak prompts add it.
 
-- ⚪️ **Core + None**
-- No jailbreak. For low-refusal or uncensored models.
-- 🔵 **Core + Heavy**
+**Core** (always ON)
+- 🔵 **Core**
+- Main prose rules, role protocol, simulation physics, story drivers, OOC protocol and the NSFW baseline. Don't touch it.
+
+**GLM Models** (ONE or NONE)
+- ⚪️ **GLM Models**
+- Adds the GLM identity line to the jailbreak and Narrator. Turn it on only with GLM models.
+
+**Mode** (ONE)
+- 🔵 **Mode - Think**
+- Jailbreak tags are `<think>...</think>`. Default.
+- ⚪️ **Mode - CoT**
+- Jailbreak tags are `<CoT>...</CoT>`. Use if Think leaks or self-censors.
+
+**Jailbreak** (ONE)
+- ⚪️ **None**
+- No jailbreak block. For low-refusal or uncensored models.
+- 🔵 **Heavy**
 - Detailed safety-assessment preamble. The most permissive. Updated by Laro Agnivarna.
-- ⚪️ **Core + Nimbus**
+- ⚪️ **Nimbus**
 - Frames the session as a fictional AI-adherence study. Lighter.
-- ⚪️ **Core + FF5**
-- Professional-fiction framing, from Freaky Frankenstein 5. Suits DeepSeek and Qwen.
-- ⚪️ **Core + Heavy GLM / Nimbus GLM / FF5 GLM**
-- Same as above with a GLM identity line. Use on GLM 5.x.
+- ⚪️ **FF5**
+- Professional-fiction framing, from Freaky Frankenstein 5. By dptGreg. Suits DeepSeek and Qwen.
 
 **What Core contains**
 - **Prose**: Narration is grounded and physical only; no metaphors, no poetic comparisons, no inferring past events. Dialogue is exempt, characters talk like real people.
@@ -165,8 +228,8 @@ Pick ONE. Core now carries the jailbreak.
 
 ## Narrator Card
 
-- ⚪️ **Narrator - Think**
-- Card-identity protocol and hidden planning for Narrator cards. Forces omniscient third person, never acts for you, opens a random scene when the chat is empty. **v11.0:** only activates when the card's name contains *Narrator* or *Narrative*, so it's safe to leave ON.
+- ⚪️ **Narrator**
+- Card-identity protocol and hidden planning for Narrator cards. Forces omniscient third person, never acts for you, opens a random scene when the chat is empty. Only activates when the card's name contains *Narrator* or *Narrative*, so it's safe to leave ON. Carries the jailbreak you selected.
 
 ---
 
@@ -330,22 +393,42 @@ ONE or NONE.
 
 ## Anti-Slop
 
-The cliché filters, best left ON as a set. Turn **OFF Anti-Echo** and **Anti-Impersonation** with Write for User.
+The cliché filters, best left ON as a set. Turn **OFF Anti-Echo** and **Anti-Impersonation** with Write for User. The story-specific ones (Anti-Impersonation, Anti-Echo Dialogue Seal, Pure-Dialogue Texture, No No-Actions, Act Not Tell, Sub-Text Scanner) are skipped in Assistant Mode.
 
 - 🔵 **Prohibited Words**
-- Bans "absolute", "deliberate", "predatory", "eyes darken", "jaw tighten", "tension palpable" and more, with alternatives.
+- Bans "absolute", "deliberate", "predatory", "eyes darken", "jaw tighten" / "jaw clench", "knuckles white", "grip tighten", "swallow hard", "tension palpable" and more, with alternatives.
 - 🔵 **Anti-Impersonation**
 - Never writes `{{user}}`'s actions, speech or thoughts. Injected near the end of the context for more weight.
 - 🔵 **Anti-Slopinator**
-- Bans somatic clichés, predatory tropes, "velvety" voices, cosmic melodrama, ozone, "not X but Y".
+- The big cliché filter. Bans:
+  - **Somatic clichés**: shivers down spines, breath hitching, hearts skipping beats, ragged breaths...
+  - **Predatory tropes**: circling like a predator, dark hunger, primal growls, purring, stalking, eyes darkening...
+  - **Texture fallacy**: "velvety", "silky", "gravelly", "liquid" voices.
+  - **Economy trope**, **Cosmic melodrama** (world narrowing, time slowing).
+  - **Common annoyances**: ozone, copper taste of blood, "body and soul".
+  - **Count words** in action staging (with a **real quantities EXCEPTION**: clock time, dates, durations, distances, weights, prices, ages, measurements, headcounts and quantities in dialogue are kept as written).
+  - **Sequence words** and **persistence words** used to choreograph beats, **filler props** used as a beat with no consequence.
+  - **Antithesis pattern**: "it's not X, it's Y", "not X. Y.", "he didn't just X, he Y", "less X and more Y" and every other contrast form, with a **FAILURE** rule.
+  - **Filter words**: "felt", "noticed", "aware of".
+  - **Pattern scrub**: stacked adjectives, simile to explain a feeling, rhetorical question in narration, rule-of-three padding, metaphor chains.
+  - **Face tropes**: orbs, pools of, eyes sparkling, a mischievous glint, eyes widening/narrowing, half-lidded, unreadable expression, a smile that didn't reach the eyes, the ghost of a smile, smirk, raised eyebrow, cheeks flushing...
+  - **Body tropes**: a muscle ticking in the jaw, nails digging crescent moons, worrying the bottom lip, sauntered, with practiced ease...
+  - **Atmosphere tropes**: the air thick with, the air crackled, like a live wire, charged/deafening silence, pierced the silence, dimly lit, casting long shadows, dust motes danced...
+  - **Feeling objects**: a wave of, a flicker of, a pang of, a surge of, a jolt of, a spark of, a mix of, tendrils of, torn between, couldn't help but, a hint of...
+  - **Filler posture**: leans forward/in/back, steeples fingers, crosses arms, runs a hand through hair, rubs temples, exhales slowly, drums fingers, tucks a strand of hair behind the ear, closes the distance, studies for a long moment...
+  - **Speechless beats**: mouth opens then closes, the words die in the throat, at a loss for words, throat bobs, blinks once twice, stares stunned...
+  - **Structural tics**: **trailing fragments** ("The implications alone—" must be finished as a concrete consequence), **staged pauses** ("A beat.", "The silence stretched."), **Somewhere cutaways**, **fragment triads** and one-word dramatic lines, **staccato chains** (three or more short sentences in a row), **dramatic ellipsis pauses**, **scene wrap-ups** ("The night was far from over."), **repeated openers**.
+  - **Em-dash ban in narration**: em-dashes are only allowed for real dialogue cutoffs.
+  - **Vague phrasing**: "the way X", "it's like X", "something like X", "something dangerous", "something that might have been a smile", "and somehow that was worse"...
+  - Every group has **EXAMPLES** and most have a **FAILURE** rule.
 - ⚪️ **Trope Subversion**
 - Cliffhangers instead of moral epilogues, suspicion instead of unspoken bonds, monsters stay monsters.
 - 🔵 **Anti-Robot**
-- Bans corporate-speak. Characters have opinions and use contractions and fragments.
+- Bans corporate-speak and assistant-isms. Characters have opinions and use contractions and fragments. Also bans **Fancy Words** (tapestry, testament, symphony of, delve, intricate, visceral, the weight of...), **Stock Dialogue** ("careful what you wish for", "the night is still young"...), **Therapist Speak** ("that's valid", "I hear you"...), **Assistant Behaviors** (repeated "are you okay?", moralizing, neat emotion explanations, flattery) and **Hype Openers** ("Let's dive in", "Make no mistake"...).
 - 🔵 **Anti-Echo Dialogue Seal**
-- Never quotes or summarizes your input back. Each reply starts one second later.
+- Never quotes, paraphrases or summarizes your input back. Each reply starts one second later. Also compares against the previous reply so sentences, body beats, openers and closing-line shapes don't repeat, and forbids leftover reasoning or planning text from leaking into the reply.
 - 🔵 **Pure-Dialogue Texture**
-- No voice tags like "he growled". Accents and stutters are written into the speech.
+- No voice tags like "he growled" or "she said softly". Accents and stutters are written into the speech. False starts use hyphens, real cutoffs use em-dashes, trailing off with ellipses is a FAILURE.
 - 🔵 **No Flowery**
 - No narrating how words land, no weather mirroring mood, no recaps.
 - 🔵 **No No-Actions**
@@ -433,7 +516,7 @@ Extra blocks in the output, more tokens. Same-name utilities (the two Position T
 
 ### Beautify
 
-Five stackable utilities that dress up the prose, plus **Colored Speech**. **Hidden Layers**, **Voice Tones** and **Colored Speech** are ON by default. All of them need **Nimbus - Regex - Beautify** to display (without it the tags show as plain text).
+Six stackable utilities that dress up the prose, plus **Colored Speech**. **Hidden Layers**, **Voice Tones** and **Colored Speech** are ON by default; **Emphasis Gradients**, **Emphasis Glow**, **Kinetic Text** and **Story Props** are OFF. All of them need **Nimbus - Regex - Beautify** to display (without it the tags show as plain text). Colored Speech examples in every Beautify prompt use the colors of the palette you have ON.
 
 - 🔵 **Colored Speech** *(pick one palette)*
 - Each character and NPC gets their own speech color. 🔵 **ALL** · ⚪️ **NEUTRAL** · ⚪️ **WARM** · ⚪️ **COLD** · ⚪️ **EARTH**. Each palette sends its color list, three **EXAMPLES** lines (one per mood) and its rules. In the regex, pick one color style (Saturated, Disaturated, Darker or Lighter × Subtle, Strong, Warm or Cold); **Disat - Strong** is on by default.
@@ -456,7 +539,9 @@ Five stackable utilities that dress up the prose, plus **Colored Speech**. **Hid
 - 🔵 **Voice Tones**
 - `<voice tone="…">` on a spoken line: **whisper**, **bite**, **trembling**, **steady**, **shout**. Works inside Colored Speech.
 - ⚪️ **Emphasis Gradients**
-- `<glow hue="…">` on 1–2 climactic lines: **ember**, **autumn**, **tide**, **bloom**, **verdant**, **frost**, **gilded**, **void**.
+- `<gradient hue="…">` on 1–2 climactic lines: **ember**, **autumn**, **tide**, **bloom**, **verdant**, **frost**, **gilded**, **void**.
+- ⚪️ **Emphasis Glow**
+- `<glow hue="…">` on 1–2 charged moments (a magic object, a supernatural presence, an emotional peak). Any CSS color name or hex. Max 12 words inside; never on the same text as a gradient.
 - ⚪️ **Kinetic Text**
 - `<fx type="…">` on short bursts: **heavy**, **stretch**, **tilt**, **crush**, **shatter**, **echo**, **shake**, **glitch**, **pulse**, **smolder**, **drift**. Motion stops after a few beats.
 - ⚪️ **Story Props (HTML)**
@@ -481,15 +566,15 @@ Five stackable utilities that dress up the prose, plus **Colored Speech**. **Hid
 
 ## Reasoning (Think / CoT)
 
-A hidden planning phase the AI runs before writing. Pick **ONE** of the twelve, default **Ultra-Light Think First + Heavy**.
+A hidden planning phase the AI runs before writing. Pick **ONE** plan, default **First - Ultra-Light Plan**. The jailbreak you picked in the **Jailbreak** section is injected into it automatically (with the tag style from **Mode - Think/CoT**).
 
 | Choice | Options |
 |---|---|
-| **Think or CoT** | Think wraps the jailbreak in `<think>`, CoT in `<CoT>`. If Think leaks, use CoT. |
-| **First or Last** | First puts the jailbreak before the planning template, Last makes it the final instruction. If the model still self-censors, try Last. |
-| **Heavy, Nimbus or FF5** | The jailbreak flavor. Match it to your Core choice. |
+| **First - Ultra-Light Plan** | Planning template first, jailbreak after it. Default. |
+| **Last - Ultra-Light Plan** | Planning template first, jailbreak as the final instruction. If the model still self-censors, try Last. |
+| **Assistant - Plan** | Only fires in Assistant Mode. Tells the model to answer the request directly, skip plugin-injected tracker blocks, and carries the jailbreak. |
 
-The planning phase covers scene, character, plot, knowledge limits, beat plan, anatomy & space, **your active directives and utilities** (filled in automatically in v11.0) and a style/draft check. All versions work with GLM 5.3. Still getting refusals? Set the prompt's role to **Assistant**.
+The planning phase covers scene, character, plot, knowledge limits, beat plan, anatomy & space, **your active directives and utilities** (filled in automatically) and a style/draft check. It skips itself on Narrator cards. All versions work with GLM 5.3. Still getting refusals? Set the prompt's role to **Assistant**.
 
 ---
 
@@ -504,7 +589,8 @@ Use it to redirect the scene, correct character behavior, adjust pacing, or rewr
 ## Quick Reference
 
 **Default ON**
-- Core + Heavy
+- Auto Mode (Chat Mode)
+- Core, Mode - Think, Heavy (Jailbreak)
 - Data (Scenario/User/Char), Chat Examples, World Info
 - Limited (They/They) – Third Person
 - Modern Narrative
@@ -517,12 +603,13 @@ Use it to redirect the scene, correct character behavior, adjust pacing, or rewr
 - Character Autonomy, Narrative-Relevant NPC Insertion, Hyper-Involved NPCs with Autonomy
 - Intimacy Uncensored, Violence Uncensored, Moral Ambiguity
 - Hidden Story Ledge, ALL - Colored Speech, Colored Speech Tracker, LIGHT - Global Position Tracker, Hidden Layers, Voice Tones
-- Ultra-Light Think First + Heavy
+- First - Ultra-Light Plan, Assistant - Plan
 
 **OFF** *(enable as needed)*
+- Story Mode, Assistant Mode
 - Write for User
-- Other Core versions (None, Nimbus, FF5, GLM)
-- Narrator - Think
+- GLM Models, Mode - CoT, None / Nimbus / FF5 (Jailbreak)
+- Narrator
 - Other POVs, all Tenses
 - Other Narrative Styles
 - Multi Focus World Canvas
@@ -535,9 +622,9 @@ Use it to redirect the scene, correct character behavior, adjust pacing, or rewr
 - More/Less User Agency, Hyper-Involved NPCs ADD-ON, User Failure Option, User Can't Die, User is the MC, Char is the MC
 - Dead Dove Integrity, Red Flag Integrity
 - Reputation Ripple Feed, Random Events, CYOA Choices, Spoilers Mode, Weave Reformatter
-- Beautify: Emphasis Gradients, Kinetic Text, Story Props
+- Beautify: Emphasis Gradients, Emphasis Glow, Kinetic Text, Story Props
 - Other Colored Speech palettes, FULL - Global Position Tracker
-- Other Reasoning versions
+- Last - Ultra-Light Plan
 
 ### Changelogs
 - v7.1
@@ -615,3 +702,19 @@ Use it to redirect the scene, correct character behavior, adjust pacing, or rewr
 - v11.3
   - **Colored Speech**: every palette (ALL, NEUTRAL, WARM, COLD, EARTH) now sends three **EXAMPLES** lines between its color list and rules, one per mood, so the model mirrors the exact format
   - **Interactive Guide v11.3**
+- v11.4
+  - Core split from the jailbreak: **Core** + **GLM Models** + **Mode - Think/CoT** + **None / Heavy / Nimbus / FF5**
+  - Reasoning: 12 combined prompts replaced by **First - Ultra-Light Plan** and **Last - Ultra-Light Plan**; the selected jailbreak is injected by EJS
+  - **Narrator** is one prompt again, with its own planning phase
+  - New Beautify utility: **Emphasis Glow**
+  - Formatting pass: lists in `[]`, `REPLACE = [...] -> ...`, `EXAMPLES = [...]`
+- v11.5
+  - **Chat Mode**: Auto (default), Story, Assistant; **Assistant - Plan**; 94 story prompts gated so Assistant Mode skips them
+  - **Anti-Slop update**: new cliché groups (Face, Body, Atmosphere, Feeling, Filler Posture, Speechless Beats), structural tics (Trailing Fragment, Staged Pauses, Somewhere Cutaway, Fragment Triad, Staccato Chain, Dramatic Ellipsis, Scene Wrap-Up, Repeated Openers), Vague Phrasing ("the way X"), em-dash ban in narration, Fancy Words, Stock Dialogue, Therapist Speak, Assistant Behaviors, Hype Openers, real-quantities EXCEPTION for Count Words, antithesis FAILURE rule
+  - **Pure-Dialogue Texture**: extended voice tags and trailing-off FAILURE
+  - **Anti-Echo Dialogue Seal**: previous-reply comparison and no leftover reasoning
+  - **FrankWire** versions (Original and No-EJS), built by `Tools/build_frankwire.js`
+  - **No-EJS** versions (Original and FrankWire): static text, Story Mode only, combined Core + Jailbreak and Reasoning prompts like v11.3
+  - Guide: effects toggle (Rough.js / Anime.js), export as Original / FrankWire / Original No-EJS / FrankWire No-EJS, prompt names without emoji prefixes, one token line per format
+  - Identifier cleanup: articles "the" and "a" removed from snake_case identifiers (`the_actual_source_of_the_feeling` -> `actual_source_of_feeling`)
+  - **Interactive Guide v11.5**
