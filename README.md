@@ -2,55 +2,19 @@
 A storytelling preset that fixes how AI writes by default: passive NPCs, melodrama, sanitized consequences, purple prose.
 > **CHANGELOG v12.0:**
 >> **Colored Speech everywhere**: every spoken line is wrapped in its speaker's color, including one-off NPCs and crowd lines. A new speaker gets a color before their first line, and an uncolored line counts as a failure. The reasoning plan checks it when Colored Speech is on
+>> 
 >> **Dialogue is written out, not summarized**: characters' speech is written verbatim in quotes instead of being reported in narration ("he asked about..."), and actions are shown beat by beat
+>> 
 >> **Cleaner rules**: **No Flowery** was removed and its rules folded into the prompts that already covered them; Hidden Layers, the trackers, the style switches and the emotional directives now say which one wins when they meet; trackers are marked as reader/GM-only knowledge
+>> 
 >> **Better examples**: every replacement is a real quoted line or a concrete action, never a reporting verb or an off-scene prop
+>> 
 >> **Fewer wasted words**: duplicate rule lines are gone, exceptions are folded into the rule they belong to, and banned words ask for a description of the beat instead of a synonym swap
+>> 
 >> **Formatting**: directive transforms use `REPLACE = [...]` or `RULE = {...}` consistently; braces only for a top-level `=`/`=>`. FrankWire rebuilt with `Tools/build_better_frankwire.js`
+>> 
 >> **Guide**: embedded presets, token tables and the three regex packs rebuilt from the current files
 >
-> **v11.7:**
->> **Structural cleanups**: utility end-blocks share one **OUTPUT_ORDER** (hidden_ledge -> random_event -> destiny_bifurcation -> position_tracker -> current_colors); the planning phase's Draft section became a notes-only **Style Check**; **short_fragments_at_peak** removed from Emotional Restraint; **Filter Words** rewritten to target emotion-labelling with a direct-sensory exception; **absolute** rewritten to force a concrete description; **Count_Words** narrowed to rhythm/staging with the real-quantities exception; ellipsis rules now target repeated use; the em-dash ban in narration stays
->> **Voice Tones** appends an override when **Pure-Dialogue Texture** is on, so the **<voice>** tag is allowed inside quotes while the prose voice-tag ban remains; **snapped** removed from its tone names
->> All **=> FAILURE** wording replaced with plain Nimbus **RULE = {trigger -> result}** lines (Act Not Tell, Core and Write for User keep their original wording)
->
-> **v11.7:**
->> **Anti-Slopinator split in two**: **Anti-Slopinator** keeps the writing-habit tics (antithesis, count/sequence/persistence words, filter words, pattern scrub, structural tics, em-dash ban, vague phrasing, scene wrap-ups, repeated openers) and its style rules, now written as **RULE** lines. **Anti-Cliché** holds the stock phrase catalogue (somatic, predatory, texture, economy, cosmic, annoyances, face, body, atmosphere, feelings, filler posture, speechless beats, filler props).
->
-> **v11.5:**
->> **Chat Mode**: Auto (default), Story and Assistant. Assistant Mode answers requests directly and skips the story prompts; Auto picks it for assistant-like cards and for messages starting with **OOC AI:**, **OOC Helper:** or **OOC Assistant:**
->> **Anti-Slop update**: new **Face / Body / Atmosphere / Feeling** cliché groups, **Filler Posture**, **Speechless Beats**, structural tics (**Trailing Fragment**, **Staged Pauses**, **Somewhere Cutaway**, **Fragment Triad**, **Staccato Chain**, **Dramatic Ellipsis**, **Scene Wrap-Up**, **Repeated Openers**), **Vague Phrasing** (including "the way X"), an **em-dash ban in narration**, **Fancy Words**, **Stock Dialogue**, **Therapist Speak**, **Assistant Behaviors**, **Hype Openers**, and a **real-quantities EXCEPTION** for Count Words
->> **FrankWire** and **No-EJS** versions of the preset (Original and FrankWire)
->> **Interactive Guide**: toggle for the Rough.js / Anime.js effects, and export as Original, FrankWire, Original No-EJS or FrankWire No-EJS
->> **Colored Speech** EXAMPLES use the active palette's colors
->
-> **v11.4:**
->> Core split from the jailbreak: **Core**, **GLM Models**, **Mode - Think/CoT** and **None / Heavy / Nimbus / FF5** replace the old combined Core + Jailbreak prompts
->> The 12 combined Reasoning prompts become two: **First - Ultra-Light Plan** and **Last - Ultra-Light Plan**, with the selected jailbreak injected by EJS
->> **Narrator** is one prompt again (no Think/CoT twins) and carries its own planning phase
->> New Beautify utility: **Emphasis Glow**
->> Formatting pass: lists in `[]`, `REPLACE = [...] -> ...`, `EXAMPLES = [...]`
->
-> **v11.3:**
->> **Colored Speech**: every palette now ships three **EXAMPLES** lines (one per mood), so the model copies the format instead of inventing it
->
-> **v11.2:**
->> **Colored Speech** is only mentioned to the AI while a palette is ON (Hidden Layers, Voice Tones, Gradients and Kinetic drop their color rules when it's off)
->> **Colored Speech Tracker** sends nothing unless a palette is ON
->> **Reasoning** says where planning stops, so the reply no longer ends up inside the reasoning (lighter models like GLM 5.3-flash)
->> **Interactive Guide** shows how many tokens each prompt and your whole setup send
->
-> **v11.1:**
->> **Beautify**: hover cards with hidden thoughts, subtext, tells and lore, plus Voice Tones, Emphasis Gradients, Kinetic Text and HTML Story Props
->> New **Nimbus - Regex - Beautify** (needed to display them); Colored Speech moved there
->
-> **v11.0:**
->> Nimbus now uses **EJS templates**: parts of the prompt write themselves
->> **Reasoning** lists exactly the prompts you have ON and warns about conflicts
->> **Random Events** rolls a real d20
->> **Narrator - Think** and **Weave Reformatter** turn themselves on only when needed
->> Cleaner, consistent formatting across every prompt
-
 > [!IMPORTANT]
 > **v11 NEEDS EJS TEMPLATES ON (TAVO)**
 >> Tavo: **Settings → Chat Settings → Compatibility → Enable EJS templates** (on by default).
