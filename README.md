@@ -20,8 +20,9 @@ A storytelling preset that fixes how AI writes by default: passive NPCs, melodra
 >> Tavo: **Settings → Chat Settings → Compatibility → Enable EJS templates** (on by default).
 >>
 >> **SillyTavern:** use **v10.5**, or install the [ST-Prompt-Template](https://github.com/zonde306/ST-Prompt-Template) extension. Without EJS, the model receives raw `<% %>` code.
->> 
->> 1. **EJS renderer:** Renders the EJS version, keeping better token values and adherence.
+>>
+>> **No EJS**
+>> 1. **[EJS renderer](https://clowuds.github.io/ejs-prerender):** Renders the EJS version, keeping better token values and adherence.
 >> 2. **No-EJS version:** Same prompts, static text. Chat Mode is not included (Story Mode only). Core + Jailbreak and the Reasoning plans are combined entries, like the old v11.3 layout (`Core + Heavy`, `Core + Nimbus GLM`, `Ultra-Light Think First + Heavy`...). Colored Speech and Beautify are written as static text, so read the READMEs inside the preset.
 >>
 >> **FrankWire:** **Nimbus - FrankWire - v12.0** is the same preset reformatted in [FrankWire](https://github.com/Ryah/ST-Freaky-D20-Preset/blob/main/FrankenWire-Format.md) style by [dptGreg](https://www.reddit.com/user/dptgreg/). Same content and features, fewer tokens. Try both and see which your model follows better.
