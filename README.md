@@ -38,7 +38,7 @@ A storytelling preset that fixes how AI writes by default: passive NPCs, melodra
 >> Discord: `@clowuds.`
 >
 > **CREDITS**
->> Based on **Lucid Loom 3**
+>> Started as a **Lucid Loom 3** edit
 >> 
 >> Main Prompt based on **Freaky Frankenstein**
 >> 
