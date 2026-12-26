@@ -14,7 +14,7 @@ A storytelling preset that fixes how AI writes by default: passive NPCs, melodra
 >> **Formatting**: directive transforms use `REPLACE = [...]` or `RULE = {...}` consistently; braces only for a top-level `=`/`=>`. FrankWire rebuilt with `Tools/build_better_frankwire.js`
 >> 
 >> **Guide**: embedded presets, token tables and the three regex packs rebuilt from the current files
->
+
 > [!IMPORTANT]
 > **v11 NEEDS EJS TEMPLATES ON (TAVO)**
 >> Tavo: **Settings → Chat Settings → Compatibility → Enable EJS templates** (on by default).
