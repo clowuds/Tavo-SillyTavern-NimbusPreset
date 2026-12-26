@@ -16,12 +16,12 @@ A storytelling preset that fixes how AI writes by default: passive NPCs, melodra
 >> **Guide**: embedded presets, token tables and the three regex packs rebuilt from the current files
 
 > [!IMPORTANT]
-> **v11 NEEDS EJS TEMPLATES ON (TAVO)**
+> **EJS**
 >> Tavo: **Settings → Chat Settings → Compatibility → Enable EJS templates** (on by default).
 >>
 >> **SillyTavern:** use **v10.5**, or install the [ST-Prompt-Template](https://github.com/zonde306/ST-Prompt-Template) extension. Without EJS, the model receives raw `<% %>` code.
->>
->> **No EJS**
+>
+> **NO EJS**
 >> 1. **[EJS renderer](https://clowuds.github.io/ejs-prerender):** Renders the EJS version, keeping better token values and adherence.
 >> 2. **No-EJS version:** Same prompts, static text. Chat Mode is not included (Story Mode only). Core + Jailbreak and the Reasoning plans are combined entries, like the old v11.3 layout (`Core + Heavy`, `Core + Nimbus GLM`, `Ultra-Light Think First + Heavy`...). Colored Speech and Beautify are written as static text, so read the READMEs inside the preset.
 >>
